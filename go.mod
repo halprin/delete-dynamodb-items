@@ -7,7 +7,7 @@ toolchain go1.27.5
 require (
 	github.com/aws/aws-sdk-go-v2 v1.49.1
 	github.com/aws/aws-sdk-go-v2/config v1.33.30
-	github.com/aws/aws-sdk-go-v2/service/dynamodb v1.75.0
+	github.com/aws/aws-sdk-go-v2/service/dynamodb v1.75.1
 	github.com/stretchr/testify v1.12.1
 	github.com/teris-io/cli v1.0.1
 )
