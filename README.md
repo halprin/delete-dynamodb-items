@@ -9,11 +9,12 @@ section of this GitHub repository.  There you will find downloads for your opera
 
 ## Usage
 
-_**Warning**: running this command will result in all the items in the specified table to be deleted immediately!  There
-is no "are you sure?" prompt._
+_**Warning**: running this command will result in all the items in the specified table being deleted!  You will be
+asked to confirm before any items are deleted.  Pass `--yes` (or `-y`) to skip the confirmation prompt, e.g. in
+scripts._
 
 ```shell
-delete-dynamodb-items <table name> [--endpoint=URL] [--filter-expression=string] [--expression-attribute-names=JSON] [--expression-attribute-values=JSON]
+delete-dynamodb-items <table name> [--yes] [--endpoint=URL] [--filter-expression=string] [--expression-attribute-names=JSON] [--expression-attribute-values=JSON]
 ```
 
 The program uses the default AWS credential algorithm to determine what IAM entity and region is used.  E.g. the

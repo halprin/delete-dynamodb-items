@@ -9,8 +9,10 @@ import (
 
 func FillConfig() {
 	endpointKey := "endpoint"
+	yesKey := "yes"
 	tableNameCliArg := cli.NewArg("table name", "The name of the table for which all the items will be deleted").WithType(cli.TypeString)
 	endpointCliOption := cli.NewOption(endpointKey, "A URL of the DynamoDB endpoint to use").WithChar('e').WithType(cli.TypeString)
+	yesCliOption := cli.NewOption(yesKey, "Automatically answer yes to the confirmation prompt before deleting").WithChar('y').WithType(cli.TypeBool)
 
 	filterExpressionKey := "filter-expression"
 	expressionAttributeNamesKey := "expression-attribute-names"
@@ -21,6 +23,7 @@ func FillConfig() {
 
 	parser := cli.New("Deletes all the items in a DynamoDB table").
 		WithArg(tableNameCliArg).
+		WithOption(yesCliOption).
 		WithOption(endpointCliOption).
 		WithOption(filterExpressionOption).
 		WithOption(expressionAttributeNamesOption).
@@ -40,6 +43,11 @@ func FillConfig() {
 
 	tableName := arguments[0]
 	config.SetTableName(tableName)
+
+	yes, yesExistsInOptions := options[yesKey]
+	if yesExistsInOptions && yes == "true" {
+		config.SetAutoConfirm(true)
+	}
 
 	endpoint, endpointExistsInOptions := options[endpointKey]
 	if endpointExistsInOptions {
