@@ -5,6 +5,7 @@ var dynamoDbEndpoint *string
 var filterExpression *string
 var expressionAttributeNames *string
 var expressionAttributeValues *string
+var autoConfirm bool
 
 func SetTableName(name string) {
 	tableName = &name
@@ -44,4 +45,12 @@ func SetExpressionAttributeValues(values string) {
 
 func GetExpressionAttributeValues() *string {
 	return expressionAttributeValues
+}
+
+func SetAutoConfirm(confirm bool) {
+	autoConfirm = confirm
+}
+
+func GetAutoConfirm() bool {
+	return autoConfirm
 }
